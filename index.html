@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Forge Studio | Indie Games & Community</title>
+  <meta name="description" content="Nova Forge Studio is an independent game studio creating stylish worlds, experimental mechanics, and a thriving player community forum." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --bg:#0f1021;
+      --bg-soft:#171932;
+      --card:#1d2144;
+      --card-2:#252a55;
+      --text:#f5f7ff;
+      --muted:#b8bce0;
+      --primary:#7c4dff;
+      --secondary:#ff4da6;
+      --accent:#54d6ff;
+      --gold:#ffb84d;
+      --border:rgba(255,255,255,0.12);
+      --shadow:0 20px 50px rgba(0,0,0,0.35);
+      --radius:22px;
+      --radius-sm:14px;
+      --nav-h:76px;
+      --container:min(1180px, calc(100% - 2rem));
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,77,255,0.22), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(255,77,166,0.20), transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(84,214,255,0.18), transparent 25%),
+        linear-gradient(180deg, #0b0c1b 0%, #101127 45%, #0d0f20 100%);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button{
+      font:inherit;
+      border:none;
+      cursor:pointer;
+    }
+
+    .container{
+      width:var(--container);
+      margin:0 auto;
+    }
+
+    .section{
+      padding:96px 0;
+      position:relative;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:2.5rem;
+      flex-wrap:wrap;
+    }
+
+    .section-title h2{
+      font-size:clamp(2rem, 4vw, 3rem);
+      line-height:1.1;
+      letter-spacing:-0.03em;
+    }
+
+    .section-title p{
+      color:var(--muted);
+      max-width:640px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      margin-bottom:1rem;
+      color:var(--accent);
+      font-size:.92rem;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-weight:700;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:34px;
+      height:2px;
+      border-radius:99px;
+      background:linear-gradient(90deg,var(--secondary),var(--accent));
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(16px);
+      background:rgba(10,11,27,0.72);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav{
+      min-height:var(--nav-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+      font-weight:800;
+      letter-spacing:.03em;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      box-shadow:0 10px 25px rgba(124,77,255,.35);
+      font-size:1.1rem;
+    }
+
+    .brand span{
+      font-size:1.05rem;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:1.2rem;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      font-weight:600;
+      padding:.6rem .8rem;
+      border-radius:12px;
+      transition:.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:var(--text);
+      background:rgba(255,255,255,0.06);
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.65rem;
+      padding:.95rem 1.3rem;
+      border-radius:999px;
+      font-weight:700;
+      transition:.25s ease;
+      white-space:nowrap;
+    }
+
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg,var(--secondary),var(--primary));
+      box-shadow:0 15px 35px rgba(255,77,166,.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 20px 45px rgba(124,77,255,.35);
+    }
+
+    .btn-secondary{
+      color:var(--text);
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.1);
+    }
+
+    .menu-toggle{
+      display:none;
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      color:var(--text);
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero{
+      padding:clamp(72px, 10vw, 120px) 0 90px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:2rem;
+      align-items:center;
+    }
+
+    .hero-copy h1{
+      font-size:clamp(2.8rem, 7vw, 5.4rem);
+      line-height:.95;
+      letter-spacing:-0.05em;
+      margin-bottom:1.2rem;
+    }
+
+    .hero-copy h1 .gradient{
+      background:linear-gradient(135deg,var(--accent),#c692ff 45%,var(--secondary));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero-copy p{
+      color:var(--muted);
+      font-size:1.08rem;
+      max-width:650px;
+      margin-bottom:1.8rem;
+    }
+
+    .hero-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1rem;
+      margin-bottom:2rem;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1rem;
+    }
+
+    .stat{
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:1rem 1.1rem;
+      box-shadow:var(--shadow);
+    }
+
+    .stat h3{
+      font-size:1.6rem;
+      line-height:1;
+      margin-bottom:.35rem;
+    }
+
+    .stat p{
+      margin:0;
+      font-size:.92rem;
+      color:var(--muted);
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:560px;
+    }
+
+    .floating-card{
+      position:absolute;
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.12);
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      box-shadow:var(--shadow);
+      animation:float 6s ease-in-out infinite;
+    }
+
+    .floating-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:.92;
+    }
+
+    .card-main{
+      inset:40px 50px 40px 0;
+    }
+
+    .card-main::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, transparent 45%, rgba(7,8,20,.78) 100%);
+    }
+
+    .card-main .overlay{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:2;
+      padding:1.2rem;
+    }
+
+    .tag-row{
+      display:flex;
+      gap:.6rem;
+      flex-wrap:wrap;
+      margin-bottom:.75rem;
+    }
+
+    .tag{
+      padding:.35rem .7rem;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:700;
+      color:#fff;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.14);
+      backdrop-filter:blur(8px);
+    }
+
+    .card-main h3{
+      font-size:1.45rem;
+      margin-bottom:.2rem;
+    }
+
+    .card-main p{
+      color:#e4e7ff;
+      font-size:.95rem;
+    }
+
+    .card-side{
+      width:200px;
+      height:230px;
+      right:0;
+      top:0;
+      animation-delay:-2s;
+    }
+
+    .card-side-bottom{
+      width:220px;
+      height:140px;
+      right:30px;
+      bottom:0;
+      padding:1rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      background:
+        radial-gradient(circle at top right, rgba(255,77,166,0.3), transparent 35%),
+        linear-gradient(180deg, #212650, #171a36);
+      animation-delay:-4s;
+    }
+
+    .mini-community{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    .avatars{
+      display:flex;
+      align-items:center;
+    }
+
+    .avatars img{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #1a1d3f;
+      margin-left:-10px;
+    }
+
+    .avatars img:first-child{
+      margin-left:0;
+    }
+
+    .card-side-bottom strong{
+      font-size:1.15rem;
+    }
+
+    .card-side-bottom span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    @keyframes float{
+      0%,100%{ transform:translateY(0px); }
+      50%{ transform:translateY(-12px); }
+    }
+
+    .games-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:1.4rem;
+    }
+
+    .game-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.35s ease;
+    }
+
+    .game-card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(255,255,255,0.22);
+    }
+
+    .game-media{
+      position:relative;
+      aspect-ratio:16/10;
+      overflow:hidden;
+    }
+
+    .game-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .5s ease;
+    }
+
+    .game-card:hover .game-media img{
+      transform:scale(1.06);
+    }
+
+    .game-badge{
+      position:absolute;
+      top:14px;
+      left:14px;
+      padding:.45rem .8rem;
+      border-radius:999px;
+      font-size:.75rem;
+      font-weight:700;
+      background:rgba(11,12,27,0.7);
+      border:1px solid rgba(255,255,255,0.14);
+      backdrop-filter:blur(8px);
+    }
+
+    .game-content{
+      padding:1.2rem 1.2rem 1.35rem;
+    }
+
+    .game-content h3{
+      font-size:1.35rem;
+      margin-bottom:.55rem;
+    }
+
+    .game-content p{
+      color:var(--muted);
+      margin-bottom:1rem;
+      font-size:.96rem;
+    }
+
+    .game-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      margin-bottom:1rem;
+    }
+
+    .pill{
+      background:rgba(124,77,255,0.14);
+      color:#e7dcff;
+      border:1px solid rgba(124,77,255,0.28);
+      padding:.38rem .65rem;
+      border-radius:999px;
+      font-size:.8rem;
+      font-weight:600;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1.5rem;
+      align-items:stretch;
+    }
+
+    .feature-panel,
+    .forum-panel{
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .feature-panel{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      min-height:520px;
+    }
+
+    .feature-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .feature-copy{
+      padding:2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:
+        radial-gradient(circle at top left, rgba(84,214,255,.12), transparent 35%),
+        linear-gradient(180deg, rgba(124,77,255,.08), transparent 40%);
+    }
+
+    .feature-copy h3{
+      font-size:2rem;
+      line-height:1.1;
+      margin-bottom:1rem;
+    }
+
+    .feature-list{
+      list-style:none;
+      display:grid;
+      gap:1rem;
+      margin:1.4rem 0 1.8rem;
+    }
+
+    .feature-list li{
+      display:flex;
+      gap:.85rem;
+      align-items:flex-start;
+      color:var(--muted);
+    }
+
+    .feature-list i{
+      color:var(--gold);
+      margin-top:.22rem;
+    }
+
+    .forum-panel{
+      padding:1.6rem;
+    }
+
+    .forum-tabs{
+      display:flex;
+      gap:.7rem;
+      flex-wrap:wrap;
+      margin-bottom:1.4rem;
+    }
+
+    .forum-tab{
+      padding:.65rem .95rem;
+      border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:.25s ease;
+    }
+
+    .forum-tab.active,
+    .forum-tab:hover{
+      color:var(--text);
+      background:linear-gradient(135deg, rgba(124,77,255,.22), rgba(255,77,166,.18));
+      border-color:rgba(255,255,255,0.16);
+    }
+
+    .topic-list{
+      display:grid;
+      gap:1rem;
+    }
+
+    .topic{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:1rem;
+      align-items:center;
+      padding:1rem;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:.25s ease;
+    }
+
+    .topic:hover{
+      transform:translateX(5px);
+      background:rgba(255,255,255,0.06);
+    }
+
+    .topic-icon{
+      width:48px;
+      height:48px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, rgba(124,77,255,.22), rgba(255,77,166,.18));
+      color:var(--accent);
+      font-size:1.1rem;
+    }
+
+    .topic h4{
+      font-size:1rem;
+      margin-bottom:.2rem;
+    }
+
+    .topic p{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .topic-meta{
+      text-align:right;
+      color:var(--muted);
+      font-size:.85rem;
+      white-space:nowrap;
+    }
+
+    .community-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:1.5rem;
+    }
+
+    .community-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .community-showcase{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      min-height:400px;
+    }
+
+    .community-showcase img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .community-copy{
+      padding:2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .community-copy h3{
+      font-size:1.8rem;
+      margin-bottom:.85rem;
+    }
+
+    .community-copy p{
+      color:var(--muted);
+      margin-bottom:1.3rem;
+    }
+
+    .reward-list{
+      display:grid;
+      gap:.85rem;
+    }
+
+    .reward{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:.95rem 1rem;
+      border-radius:16px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .reward span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .newsletter{
+      padding:2rem;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:
+        radial-gradient(circle at top right, rgba(255,184,77,.18), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(84,214,255,.18), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+    }
+
+    .newsletter h3{
+      font-size:1.7rem;
+      margin-bottom:.8rem;
+    }
+
+    .newsletter p{
+      color:var(--muted);
+      margin-bottom:1.3rem;
+    }
+
+    .newsletter-form{
+      display:grid;
+      gap:.9rem;
+    }
+
+    .newsletter-form input,
+    .newsletter-form textarea{
+      width:100%;
+      border:none;
+      outline:none;
+      color:var(--text);
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:16px;
+      padding:1rem 1.05rem;
+      font:inherit;
+      resize:vertical;
+    }
+
+    .newsletter-form input::placeholder,
+    .newsletter-form textarea::placeholder{
+      color:#98a0d0;
+    }
+
+    .footer{
+      padding:28px 0 40px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.02);
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr .8fr .8fr;
+      gap:1.5rem;
+      align-items:start;
+    }
+
+    .footer h4{
+      margin-bottom:.9rem;
+      font-size:1rem;
+    }
+
+    .footer p,
+    .footer a{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .footer-links{
+      display:grid;
+      gap:.7rem;
+    }
+
+    .socials{
+      display:flex;
+      gap:.75rem;
+      margin-top:1rem;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:.25s ease;
+    }
+
+    .socials a:hover{
+      color:var(--text);
+      transform:translateY(-3px);
+      background:linear-gradient(135deg, rgba(124,77,255,.24), rgba(255,77,166,.2));
+    }
+
+    .copyright{
+      margin-top:2rem;
+      padding-top:1.1rem;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#9097c8;
+      font-size:.9rem;
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(30px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .glow{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(50px);
+      z-index:-1;
+      opacity:.45;
+      pointer-events:none;
+    }
+
+    .glow.one{
+      width:240px;
+      height:240px;
+      background:var(--primary);
+      top:60px;
+      left:-60px;
+    }
+
+    .glow.two{
+      width:240px;
+      height:240px;
+      background:var(--secondary);
+      right:-60px;
+      bottom:60px;
+    }
+
+    @media (max-width: 1080px){
+      .hero-grid,
+      .community-grid,
+      .split{
+        grid-template-columns:1fr;
+      }
+
+      .feature-panel,
+      .community-showcase{
+        grid-template-columns:1fr;
+      }
+
+      .games-grid{
+        grid-template-columns:repeat(2, minmax(0,1fr));
+      }
+
+      .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .hero-visual{
+        min-height:460px;
+      }
+    }
+
+    @media (max-width: 820px){
+      .menu-toggle{
+        display:inline-grid;
+        place-items:center;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:calc(var(--nav-h) + 8px);
+        left:1rem;
+        right:1rem;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:.35rem;
+        padding:.9rem;
+        border-radius:20px;
+        background:rgba(17,18,40,0.96);
+        border:1px solid rgba(255,255,255,0.08);
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.open{
+        display:flex;
+      }
+
+      .nav-actions .btn{
+        display:none;
+      }
+
+      .hero-stats{
+        grid-template-columns:1fr;
+      }
+
+      .games-grid{
+        grid-template-columns:1fr;
+      }
+
+      .community-showcase{
+        min-height:auto;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .card-main{
+        inset:20px 35px 20px 0;
+      }
+
+      .card-side{
+        width:150px;
+        height:180px;
+      }
+
+      .card-side-bottom{
+        width:190px;
+      }
+    }
+
+    @media (max-width: 560px){
+      .section{
+        padding:78px 0;
+      }
+
+      .hero{
+        padding:54px 0 74px;
+      }
+
+      .hero-visual{
+        min-height:380px;
+      }
+
+      .card-side{
+        display:none;
+      }
+
+      .card-side-bottom{
+        right:12px;
+        width:170px;
+        height:130px;
+      }
+
+      .topic{
+        grid-template-columns:auto 1fr;
+      }
+
+      .topic-meta{
+        grid-column:2;
+        text-align:left;
+      }
+
+      .community-copy,
+      .newsletter,
+      .feature-copy{
+        padding:1.35rem;
+      }
+
+      .section-title{
+        margin-bottom:2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-mark"><i class="fa-solid fa-dice-d20"></i></div>
+        <span>Nova Forge Studio</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#games" class="nav-link">Games</a>
+        <a href="#forum" class="nav-link">Forum</a>
+        <a href="#community" class="nav-link">Community</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#forum" class="btn btn-secondary"><i class="fa-regular fa-comments"></i> Join Forum</a>
+        <a href="#games" class="btn btn-primary"><i class="fa-solid fa-gamepad"></i> Explore Games</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Independent Worlds, Bold Mechanics</div>
+          <h1>We build <span class="gradient">indie games</span> that feel handcrafted and unforgettable.</h1>
+          <p>
+            Nova Forge Studio blends atmospheric storytelling, stylish combat, and player-driven feedback.
+            Discover our upcoming titles, follow dev logs, and jump into a lively community forum where fans shape what comes next.
+          </p>
+          <div class="hero-buttons">
+            <a href="#games" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> View Showcase</a>
+            <a href="#forum" class="btn btn-secondary"><i class="fa-solid fa-users"></i> Enter Community</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <h3>3</h3>
+              <p>Active game projects in development</p>
+            </div>
+            <div class="stat">
+              <h3>12k+</h3>
+              <p>Forum members sharing builds and feedback</p>
+            </div>
+            <div class="stat">
+              <h3>48</h3>
+              <p>Monthly dev updates, mods, and events</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="glow one"></div>
+          <div class="glow two"></div>
+
+          <div class="floating-card card-main">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80" alt="Indie game cinematic scene" />
+            <div class="overlay">
+              <div class="tag-row">
+                <span class="tag">Action RPG</span>
+                <span class="tag">Pixel Noir</span>
+                <span class="tag">Co-op Ready</span>
+              </div>
+              <h3>Starfall Echo</h3>
+              <p>A neon-drenched odyssey through fractured galaxies and lost machine gods.</p>
+            </div>
+          </div>
+
+          <div class="floating-card card-side">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Gaming setup and screen" />
+          </div>
+
+          <div class="floating-card card-side-bottom">
+            <div>
+              <div class="eyebrow" style="margin-bottom:.6rem;">Forum Pulse</div>
+              <strong>Weekly Build Night</strong>
+              <span>Playtest with devs every Friday</span>
+            </div>
+            <div class="mini-community">
+              <div class="avatars">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Community member" />
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Community member" />
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="Community member" />
+              </div>
+              <span>+380 online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-title reveal">
+          <div>
+            <div class="eyebrow">Game Showcase</div>
+            <h2>Current and upcoming titles</h2>
+          </div>
+          <p>
+            Our games mix moody art direction, unusual systems, and tight gameplay loops. Each project is built in public with community feedback guiding polish and feature priorities.
+          </p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card reveal">
+            <div class="game-media">
+              <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=1200&q=80" alt="Sci-fi action game artwork" />
+              <span class="game-badge">Wishlist Open</span>
+            </div>
+            <div class="game-content">
+              <h3>Starfall Echo</h3>
+              <p>
+                Dive into a cosmic action RPG with stylish dodges, relic crafting, and a narrative shaped by unstable timelines.
+              </p>
+              <div class="game-meta">
+                <span class="pill">Action RPG</span>
+                <span class="pill">PC / Console</span>
+                <span class="pill">2025</span>
+              </div>
+              <a href="#contact" class="btn btn-secondary">Get Update</a>
+            </div>
+          </article>
+
+          <article class="game-card reveal">
+            <div class="game-media">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Cyberpunk exploration game artwork" />
+              <span class="game-badge">Alpha Access</span>
+            </div>
+            <div class="game-content">
+              <h3>Neon Hollow</h3>
+              <p>
+                A stealth-platformer set beneath a ruined megacity where shadows are currency and sound is your greatest enemy.
+              </p>
+              <div class="game-meta">
+                <span class="pill">Stealth</span>
+                <span class="pill">Platformer</span>
+                <span class="pill">PC</span>
+              </div>
+              <a href="#forum" class="btn btn-secondary">Discuss Build</a>
+            </div>
+          </article>
+
+          <article class="game-card reveal">
+            <div class="game-media">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" alt="Mystery strategy game artwork" />
+              <span class="game-badge">Prototype Lab</span>
+            </div>
+            <div class="game-content">
+              <h3>Clockwork Veil</h3>
+              <p>
+                Guide a secret guild through a city of impossible machines in this tactical mystery full of conspiracies and hard choices.
+              </p>
+              <div class="game-meta">
+                <span class="pill">Tactics</span>
+                <span class="pill">Narrative</span>
+                <span class="pill">Experimental</span>
+              </div>
+              <a href="#community" class="btn btn-secondary">Join Testing</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="forum">
+      <div class="container">
+        <div class="section-title reveal">
+          <div>
+            <div class="eyebrow">Developer + Player Forum</div>
+            <h2>Where the studio meets the players</h2>
+          </div>
+          <p>
+            Patch notes, theorycrafting, art drops, bug reports, and weekly voice sessions all live here. The forum is the heartbeat of Nova Forge.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="feature-panel reveal">
+            <div class="feature-image">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" alt="Indie developers collaborating" />
+            </div>
+            <div class="feature-copy">
+              <div class="eyebrow">Built With Players</div>
+              <h3>Transparent development, real feedback loops</h3>
+              <p style="color:var(--muted);">
+                We share milestone breakdowns, combat tuning notes, level blockouts, and UI experiments before launch. Community threads help us refine every detail.
+              </p>
+              <ul class="feature-list">
+                <li><i class="fa-solid fa-check"></i><span>Weekly dev diaries and behind-the-scenes screenshots</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Public feedback boards for combat, balancing, and accessibility</span></li>
+                <li><i class="fa-solid fa-check"></i><span>Fan art spotlights, mod channels, and lore deep-dive discussions</span></li>
+              </ul>
+              <a href="#contact" class="btn btn-primary">Request Early Access</a>
+            </div>
+          </div>
+
+          <div class="forum-panel reveal">
+            <div class="forum-tabs">
+              <button class="forum-tab active">Trending</button>
+              <button class="forum-tab">Dev Logs</button>
+              <button class="forum-tab">Bug Reports</button>
+              <button class="forum-tab">Fan Creations</button>
+            </div>
+
+            <div class="topic-list">
+              <div class="topic">
+                <div class="topic-icon"><i class="fa-solid fa-fire"></i></div>
+                <div>
+                  <h4>Starfall Echo combat build 0.9 impressions</h4>
+                  <p>Fast reactions from testers on dodge timing, combo depth, and boss readability.</p>
+                </div>
+                <div class="topic-meta">
+                  184 replies<br>2h ago
+                </div>
+              </div>
+
+              <div class="topic">
+                <div class="topic-icon"><i class="fa-solid fa-code-branch"></i></div>
+                <div>
+                  <h4>Dev Log #27: procedural lighting overhaul</h4>
+                  <p>Our artists and engineers explain how scenes now react dynamically to relic energy.</p>
+                </div>
+                <div class="topic-meta">
+                  96 replies<br>5h ago
+                </div>
+              </div>
+
+              <div class="topic">
+                <div class="topic-icon"><i class="fa-solid fa-bug"></i></div>
+                <div>
+                  <h4>Known issues thread for Neon Hollow alpha</h4>
+                  <p>Track performance bugs, wall clipping reports, and controller remapping requests.</p>
+                </div>
+                <div class="topic-meta">
+                  61 replies<br>Today
+                </div>
+              </div>
+
+              <div class="topic">
+                <div class="topic-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div>
+                  <h4>Fan concept art challenge: forgotten machine gods</h4>
+                  <p>Community artists reinterpret our lore with striking neon palettes and surreal forms.</p>
+                </div>
+                <div class="topic-meta">
+                  212 replies<br>Yesterday
+                </div>
+              </div>
+
+              <div class="topic">
+                <div class="topic-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                <div>
+                  <h4>Friday voice session with studio founders</h4>
+                  <p>Ask about pipelines, publishing, combat design, and how we prioritize community ideas.</p>
+                </div>
+                <div class="topic-meta">
+                  Live event<br>8 PM UTC
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-title reveal">
+          <div>
+            <div class="eyebrow">Player Community</div>
+            <h2>More than a fanbase — a creative guild</h2>
+          </div>
+          <p>
+            Join playtests, unlock supporter perks, vote on features, and meet players who care as much about worldbuilding and mechanics as we do.
+          </p>
+        </div>
+
+        <div class="community-grid">
+          <div class="community-card community-showcase reveal">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80" alt="Gaming community event" />
+            <div class="community-copy">
+              <h3>Events, feedback jams, and creator spotlights</h3>
+              <p>
+                Every month we host digital events featuring live demos, soundtrack previews, Q&A sessions, and community showcases. From speedrun contests to lore hunts, there's always something happening.
+              </p>
+              <div class="reward-list">
+                <div class="reward">
+                  <strong>Founder Role</strong>
+                  <span>Exclusive forum badge + alpha channels</span>
+                </div>
+                <div class="reward">
+                  <strong>Playtest Squad</strong>
+                  <span>Private builds and direct survey access</span>
+                </div>
+                <div class="reward">
+                  <strong>Creator Spotlight</strong>
+                  <span>Feature art, videos, mods, and guides</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="community-card newsletter reveal" id="contact">
+            <div class="eyebrow">Stay Connected</div>
+            <h3>Get studio news and community invites</h3>
+            <p>
+              Subscribe for release updates, forum announcements, and monthly behind-the-scenes notes from the Nova Forge team.
+            </p>
+            <form class="newsletter-form">
+              <input type="text" placeholder="Your name" aria-label="Your name" />
+              <input type="email" placeholder="Email address" aria-label="Email address" />
+              <textarea rows="4" placeholder="What kind of games do you love?" aria-label="Your message"></textarea>
+              <button type="button" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Subscribe Now</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom:1rem; display:inline-flex;">
+            <div class="brand-mark"><i class="fa-solid fa-dice-d20"></i></div>
+            <span>Nova Forge Studio</span>
+          </a>
+          <p>
+            An independent game studio crafting atmospheric adventures, expressive mechanics, and a player-first development culture.
+          </p>
+          <div class="socials">
+            <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Steam"><i class="fa-brands fa-steam"></i></a>
+            <a href="#" aria-label="Twitch"><i class="fa-brands fa-twitch"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Studio</h4>
+          <div class="footer-links">
+            <a href="#games">Games</a>
+            <a href="#forum">Forum</a>
+            <a href="#community">Community</a>
+            <a href="#contact">Newsletter</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <div class="footer-links">
+            <a href="#">Patch Notes</a>
+            <a href="#">Media Kit</a>
+            <a href="#">Support</a>
+            <a href="#">Careers</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="mailto:hello@novaforge.studio">hello@novaforge.studio</a>
+            <a href="#">Forum Moderation Team</a>
+            <a href="#">Partnership Inquiries</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>© 2025 Nova Forge Studio. All rights reserved.</span>
+        <span>Designed for dreamers, builders, and late-night players.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navItems = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuToggle.innerHTML = navLinks.classList.contains('open')
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navItems.forEach(link => {
+      link.addEventListener('click', () => {
+        navItems.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+        navLinks.classList.remove('open');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(link => {
+        link.classList.remove('active');
+        if(link.getAttribute('href') === '#' + current){
+          link.classList.add('active');
+        }
+      });
+    });
+
+    const forumTabs = document.querySelectorAll('.forum-tab');
+    forumTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        forumTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
